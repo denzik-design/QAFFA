@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-olive: #545E46;
+  --color-olive-deep: #434C37;
+  --color-olive-dark: #2E3526;
+  --color-sand: #E5B87B;
+  --color-sand-soft: #F0CFA0;
+  --color-oat: #F7F5F0;
+  --color-oat-muted: #EDE9E0;
+  --color-charcoal: #1E201D;
+  --color-charcoal-surface: #262925;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F7F5F0;
+    color: #1E201D;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes qaffa-stem-reveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  70% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes qaffa-line-grow {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-qaffa-reveal {
+  animation: qaffa-stem-reveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-qaffa-line {
+  transform-origin: center;
+  animation: qaffa-line-grow 0.7s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-qaffa-reveal,
+  .animate-qaffa-line {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

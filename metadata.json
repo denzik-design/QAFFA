@@ -1,0 +1,6 @@
+{
+  "name": "QAFFA — Specialty Plant-Based Coffee & Culture",
+  "description": "Specialty 100% plant-based coffee bar, ceremonial matcha house, and late-night Coffee Rave community space in DHA Phase 8, Lahore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
